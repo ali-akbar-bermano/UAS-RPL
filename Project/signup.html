@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Daftar | TikTok</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .bg-tiktok {
+        background-color: #fe2c55;
+      }
+      .text-tiktok {
+        color: #fe2c55;
+      }
+    </style>
+  </head>
+  <body class="bg-white flex items-center justify-center h-screen">
+    <div class="w-full max-w-[480px] p-8 h-screen overflow-y-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold mb-2">Daftar ke TikTok</h2>
+        <p class="text-gray-500 text-sm">
+          Buat profil, ikuti akun lain, buat video Anda sendiri.
+        </p>
+      </div>
+
+      <form onsubmit="handleSignup(event)">
+        <div class="mb-4">
+          <label class="block text-sm font-bold mb-2"
+            >Kapan ulang tahun Anda?</label
+          >
+          <div class="flex gap-2">
+            <select
+              class="w-1/3 p-3 border rounded bg-gray-50 text-sm outline-none"
+            >
+              <option>Bulan</option>
+              <option>Januari</option>
+            </select>
+            <select
+              class="w-1/3 p-3 border rounded bg-gray-50 text-sm outline-none"
+            >
+              <option>Hari</option>
+              <option>1</option>
+            </select>
+            <select
+              class="w-1/3 p-3 border rounded bg-gray-50 text-sm outline-none"
+            >
+              <option>Tahun</option>
+              <option>2000</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <input
+            id="signup-contact"
+            type="text"
+            placeholder="Nomor Telepon atau Email"
+            class="w-full p-3 border border-gray-300 rounded bg-gray-50 text-sm outline-none focus:border-black"
+          />
+        </div>
+
+        <div
+          class="mb-4 flex border border-gray-300 rounded bg-gray-50 hover:border-gray-400 focus-within:border-black transition"
+        >
+          <input
+            id="signup-otp"
+            type="text"
+            placeholder="Kode 6 digit"
+            maxlength="6"
+            class="w-full p-3 bg-transparent outline-none text-sm"
+          />
+          <button
+            type="button"
+            id="btn-signup-otp"
+            onclick="sendSignupOTP()"
+            class="whitespace-nowrap px-4 text-gray-400 text-sm font-semibold border-l border-gray-300 hover:text-black"
+          >
+            Kirim Kode
+          </button>
+        </div>
+
+        <div class="mb-6">
+          <input
+            id="signup-password"
+            type="password"
+            placeholder="Kata Sandi"
+            class="w-full p-3 border border-gray-300 rounded bg-gray-50 text-sm outline-none focus:border-black"
+          />
+          <p class="text-xs text-gray-400 mt-2">
+            Sandi harus memiliki 8 hingga 20 karakter, huruf, angka, dan
+            karakter khusus.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-tiktok text-white font-bold py-3 rounded hover:bg-opacity-90 transition"
+        >
+          Daftar
+        </button>
+      </form>
+
+      <div class="mt-8 border-t border-gray-200 pt-6 text-center">
+        <p class="text-sm">
+          Sudah punya akun?
+          <a href="index.html" class="text-tiktok font-semibold hover:underline"
+            >Masuk</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

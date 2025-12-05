@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Log in | TikTok</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link href="./output.css" rel="stylesheet" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .bg-tiktok {
+        background-color: #fe2c55;
+      }
+      .text-tiktok {
+        color: #fe2c55;
+      }
+      .hover-bg-tiktok:hover {
+        background-color: #e62249;
+      }
+    </style>
+  </head>
+  <body class="bg-white flex items-center justify-center h-screen">
+    <div class="w-full max-w-[480px] p-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold mb-2">Log in ke TikTok</h2>
+        <p class="text-gray-500 text-sm">
+          Kelola akun, cek notifikasi, komentar di video, dan lainnya.
+        </p>
+      </div>
+
+      <div class="flex justify-between mb-6 border-b border-gray-200">
+        <button
+          onclick="switchTab('phone')"
+          id="tab-phone"
+          class="w-1/2 pb-2 text-center font-semibold border-b-2 border-black text-black transition-colors"
+        >
+          Telepon
+        </button>
+        <button
+          onclick="switchTab('email')"
+          id="tab-email"
+          class="w-1/2 pb-2 text-center font-semibold border-b-2 border-transparent text-gray-400 hover:bg-gray-50 transition-colors"
+        >
+          Email / Username
+        </button>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div id="phone-section">
+          <div class="mb-4">
+            <div
+              class="flex border border-gray-300 rounded bg-gray-50 hover:border-gray-400 focus-within:border-black transition"
+            >
+              <select
+                class="bg-transparent p-3 text-sm border-r border-gray-300 outline-none w-20 font-medium"
+              >
+                <option value="+62">ID +62</option>
+                <option value="+1">US +1</option>
+              </select>
+              <input
+                id="phone"
+                type="tel"
+                placeholder="Nomor Telepon"
+                class="w-full p-3 bg-transparent outline-none text-sm"
+                maxlength="12"
+                oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+              />
+            </div>
+          </div>
+
+          <div id="field-phone-password" class="mb-4">
+            <input
+              id="phone-password-input"
+              type="password"
+              placeholder="Kata Sandi"
+              class="w-full p-3 border border-gray-300 rounded bg-gray-50 text-sm outline-none focus:border-black transition"
+            />
+          </div>
+
+          <div id="field-phone-otp" class="mb-4 hidden">
+            <div
+              class="flex border border-gray-300 rounded bg-gray-50 hover:border-gray-400 focus-within:border-black transition"
+            >
+              <input
+                id="otp-code-phone"
+                type="text"
+                placeholder="Masukkan kode 6 digit"
+                class="w-full p-3 bg-transparent outline-none text-sm"
+                maxlength="6"
+              />
+              <button
+                type="button"
+                id="btn-send-code-phone"
+                onclick="sendLoginOTP('phone')"
+                class="whitespace-nowrap px-4 text-gray-400 text-sm font-semibold border-l border-gray-300 hover:text-black disabled:text-gray-300"
+              >
+                Kirim Kode
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-4 text-xs font-semibold">
+            <a
+              href="#"
+              id="toggle-phone-text"
+              onclick="togglePhoneMethod(event)"
+              class="text-gray-500 hover:underline"
+            >
+              Log in dengan kode SMS
+            </a>
+          </div>
+        </div>
+
+        <div id="email-section" class="hidden">
+          <div class="mb-4">
+            <input
+              id="email"
+              type="text"
+              placeholder="Email atau nama pengguna"
+              class="w-full p-3 border border-gray-300 rounded bg-gray-50 text-sm outline-none focus:border-black transition"
+            />
+          </div>
+
+          <div id="field-email-password" class="mb-4">
+            <input
+              id="password-email-input"
+              type="password"
+              placeholder="Kata sandi"
+              class="w-full p-3 border border-gray-300 rounded bg-gray-50 text-sm outline-none focus:border-black transition"
+            />
+          </div>
+
+          <div id="field-email-otp" class="mb-4 hidden">
+            <div
+              class="flex border border-gray-300 rounded bg-gray-50 hover:border-gray-400 focus-within:border-black transition"
+            >
+              <input
+                id="otp-code-email"
+                type="text"
+                placeholder="Masukkan kode 6 digit"
+                class="w-full p-3 bg-transparent outline-none text-sm"
+                maxlength="6"
+              />
+              <button
+                type="button"
+                id="btn-send-code-email"
+                onclick="sendLoginOTP('email')"
+                class="whitespace-nowrap px-4 text-gray-400 text-sm font-semibold border-l border-gray-300 hover:text-black disabled:text-gray-300"
+              >
+                Kirim Kode
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-4 text-xs font-semibold">
+            <a
+              href="#"
+              id="toggle-email-text"
+              onclick="toggleEmailMethod(event)"
+              class="text-gray-500 hover:underline"
+            >
+              Log in dengan kode OTP
+            </a>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-tiktok text-white font-bold py-3 rounded hover-bg-tiktok transition disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+        >
+          Masuk
+        </button>
+      </form>
+
+      <div class="mt-8 border-t border-gray-200 pt-6 text-center">
+        <p class="text-sm">
+          Belum punya akun?
+          <a
+            href="signup.html"
+            class="text-tiktok font-semibold hover:underline"
+            >Daftar</a
+          >
+        </p>
+      </div>
+
+      <div
+        class="mt-8 bg-gray-100 p-4 text-xs text-gray-500 text-center rounded"
+      >
+        <p>
+          Dengan melanjutkan, Anda menyetujui Ketentuan Layanan TikTok dan
+          menyatakan bahwa Anda telah membaca Kebijakan Privasi kami.
+        </p>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

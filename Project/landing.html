@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>TikTok - Make Your Day</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <nav
+      class="bg-white border-b border-gray-200 px-6 py-3 flex justify-between items-center fixed w-full top-0 z-50"
+    >
+      <div class="font-bold text-2xl" style="color: #fe2c55">TikTok</div>
+      <div class="hidden md:flex bg-gray-100 rounded-full px-4 py-2 w-96">
+        <input
+          type="text"
+          placeholder="Cari akun dan video"
+          class="bg-transparent outline-none w-full text-sm"
+        />
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button
+          onclick="logout()"
+          class="px-4 py-1.5 border border-gray-300 rounded hover:bg-gray-50 text-sm font-semibold transition"
+        >
+          Keluar
+        </button>
+        <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
+      </div>
+    </nav>
+
+    <div class="pt-20 flex justify-center">
+      <div class="w-full max-w-lg">
+        <div
+          class="bg-white p-4 rounded-lg shadow mb-4 h-96 flex items-center justify-center text-gray-400"
+        >
+          Konten Video Dummy 1
+        </div>
+        <div
+          class="bg-white p-4 rounded-lg shadow mb-4 h-96 flex items-center justify-center text-gray-400"
+        >
+          Konten Video Dummy 2
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function logout() {
+        // Hapus sesi (ceritanya)
+        alert("Anda berhasil keluar.");
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>
